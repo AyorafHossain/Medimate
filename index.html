@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediMate - Medicine Reminder & Health Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode {
+            --bg-light: #0f172a;
+            --bg-white: #1e293b;
+            --text-dark: #f1f5f9;
+            --text-light: #cbd5e1;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d97706;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Landing Page */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .form-buttons button {
+            flex: 1;
+        }
+
+        .form-toggle {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-light);
+        }
+
+        .form-toggle a {
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sidebar {
+            background-color: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .dashboard-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .card-header .badge {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background-color: var(--bg-light);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table tr:hover {
+            background-color: var(--bg-light);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-taken {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-missed {
+            background-color: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #78350f;
+        }
+
+        .status-confirmed {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            opacity: 0.9;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: flex-end;
+        }
+
+        /* Chart */
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons button {
+                width: 100%;
+            }
+
+            .table {
+                font-size: 0.85rem;
+            }
+
+            .table th,
+            .table td {
+                padding: 0.5rem;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 2000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.error {
+            background-color: var(--danger);
+        }
+
+        .notification.warning {
+            background-color: var(--warning);
+        }
+
+        /* Utility */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .text-muted {
+            color: var(--text-light);
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .text-success {
+            color: var(--success);
+        }
+
+        .text-danger {
+            color: var(--danger);
+        }
+
+        .badge-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-left">
+            <a href="#" class="logo" onclick="showPage('landing')">
+                💊 MediMate
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="showPage('landing')">Home</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <button class="toggle-btn" onclick="toggleLanguage()" title="Toggle Language">🌐</button>
+            <button class="toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode">🌙</button>
+            <button class="btn btn-primary btn-small" onclick="showPage('login')" id="loginBtn">Login</button>
+            <button class="btn btn-secondary btn-small" onclick="showPage('register')" id="registerBtn">Register</button>
+            <button class="btn btn-danger btn-small hidden" onclick="logout()" id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <div id="landing" class="page active">
+        <div class="hero">
+            <h1 id="heroTitle">Your Smart Medicine Companion</h1>
+            <p id="heroSubtitle">Never miss a dose. Stay healthy. Live better.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showPage('login')" id="heroLoginBtn">Login</button>
+                <button class="btn btn-secondary" onclick="showPage('register')" id="heroRegisterBtn">Register</button>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3 id="feat1Title">Smart Reminders</h3>
+                <p id="feat1Desc">Get timely notifications for your medicines</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 id="feat2Title">Health Reports</h3>
+                <p id="feat2Desc">Track your adherence and health metrics</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍⚕️</div>
+                <h3 id="feat3Title">Doctor Integration</h3>
+                <p id="feat3Desc">Share reports with your healthcare provider</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3 id="feat4Title">Caregiver Support</h3>
+                <p id="feat4Desc">Keep family members informed and involved</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💊</div>
+                <h3 id="feat5Title">Pharmacy Link</h3>
+                <p id="feat5Desc">Easy refill requests and stock tracking</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3 id="feat6Title">Gamification</h3>
+                <p id="feat6Desc">Earn badges and maintain streaks</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="form-container">
+            <h2 id="loginTitle" class="text-center mb-2">Login to MediMate</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label id="roleLabel">Select Role</label>
+                    <select id="loginRole" required>
+                        <option value="">-- Select Role --</option>
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="caregiver">Caregiver</option>
+                        <option value="pharmacy">Pharmacy</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="emailLabel">Email</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label id="passwordLabel">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <button type="button" class="btn btn-secondary" onclick="showPage('landing')">Cancel</button>
+                </div>
+            </form>
+            <div class="form-toggle">
+                <span id="noAccountText">Don't have an account?</span>
+                <a onclick="showPage('register')" id="registerLink">Register here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register" class="page">
+        <div class="form-container">
+            <h2 id="registerTitle" class="text-center mb-2">Create Account</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label id="nameLabel">Full Name</label>
+                    <input type="text" id="registerName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label id="regEmailLabel">Email</label>
+                    <input type="email" id="registerEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label id="regRoleLabel">Select Role</label>
+                    <select id="registerRole" required>
+                        <option value="">-- Select Role --</option>
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="caregiver">Caregiver</option>
+                        <option value="pharmacy">Pharmacy</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="regPasswordLabel">Password</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label id="confirmPasswordLabel">Confirm Password</label>
+                    <input type="password" id="registerConfirm" placeholder="••••••••" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <button type="button" class="btn btn-secondary" onclick="showPage('landing')">Cancel</button>
+                </div>
+            </form>
+            <div class="form-toggle">
+                <span id="haveAccountText">Already have an account?</span>
+                <a onclick="showPage('login')" id="loginLink">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Dashboard -->
+    <div id="patientDashboard" class="page">
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a class="active" onclick="switchTab('schedule')">📅 Schedule</a></li>
+                    <li><a onclick="switchTab('health')">❤️ Health Tracking</a></li>
+                    <li><a onclick="switchTab('history')">📋 History</a></li>
+                    <li><a onclick="switchTab('reports')">📊 Reports</a></li>
+                    <li><a onclick="switchTab('rewards')">🎮 Rewards</a></li>
+                    <li><a onclick="switchTab('settings')">⚙️ Settings</a></li>
+                </ul>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Schedule Tab -->
+                <div id="scheduleTab" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="todayScheduleTitle">Today's Schedule</h2>
+                            <span class="badge" id="scheduleCount">3 medicines</span>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th id="medicineCol">Medicine</th>
+                                    <th id="dosageCol">Dosage</th>
+                                    <th id="timeCol">Time</th>
+                                    <th id="statusCol">Status</th>
+                                    <th id="actionCol">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scheduleTable">
+                                <tr>
+                                    <td>Metformin</td>
+                                    <td>500 mg</td>
+                                    <td>08:00 AM</td>
+                                    <td><span class="status-badge status-taken">Taken</span></td>
+                                    <td><button class="btn btn-small btn-primary" onclick="showMedicineDetails('Metformin')">Details</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Lisinopril</td>
+                                    <td>10 mg</td>
+                                    <td>02:00 PM</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-small btn-success" onclick="markAsTaken('Lisinopril')">✓ Taken</button>
+                                            <button class="btn btn-small btn-warning" onclick="snoozeReminder('Lisinopril')">⏱ Snooze</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Aspirin</td>
+                                    <td>100 mg</td>
+                                    <td>08:00 PM</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-small btn-success" onclick="markAsTaken('Aspirin')">✓ Taken</button>
+                                            <button class="btn btn-small btn-warning" onclick="snoozeReminder('Aspirin')">⏱ Snooze</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="stockTitle">Stock & Refill</h2>
+                            </div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th id="medicineStockCol">Medicine</th>
+                                        <th id="remainingCol">Remaining</th>
+                                        <th id="refillCol">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Metformin</td>
+                                        <td>45 tablets</td>
+                                        <td><button class="btn btn-small btn-primary" onclick="requestRefill('Metformin')">Request</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lisinopril</td>
+                                        <td>8 tablets ⚠️</td>
+                                        <td><button class="btn btn-small btn-danger" onclick="requestRefill('Lisinopril')">Urgent</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Aspirin</td>
+                                        <td>60 tablets</td>
+                                        <td><button class="btn btn-small btn-primary" onclick="requestRefill('Aspirin')">Request</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="upcomingTitle">Upcoming Reminders</h2>
+                            </div>
+                            <div style="padding: 1rem;">
+                                <p><strong>Today:</strong></p>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li>✓ 08:00 AM - Metformin (Taken)</li>
+                                    <li>⏰ 02:00 PM - Lisinopril (Pending)</li>
+                                    <li>⏰ 08:00 PM - Aspirin (Pending)</li>
+                                </ul>
+                                <p style="margin-top: 1rem;"><strong id="tomorrowText">Tomorrow:</strong></p>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li>08:00 AM - Metformin</li>
+                                    <li>02:00 PM - Lisinopril</li>
+                                    <li>08:00 PM - Aspirin</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Tracking Tab -->
+                <div id="healthTab" class="tab-content hidden">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="bpTitle">Blood Pressure</h2>
+                            </div>
+                            <form onsubmit="logHealthMetric(event, 'bp')">
+                                <div class="form-group">
+                                    <label id="systolicLabel">Systolic (mmHg)</label>
+                                    <input type="number" id="bpSystolic" placeholder="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label id="diastolicLabel">Diastolic (mmHg)</label>
+                                    <input type="number" id="bpDiastolic" placeholder="80" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Log</button>
+                            </form>
+                            <div class="chart-container" style="margin-top: 1rem;">
+                                <canvas id="bpChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="glucoseTitle">Blood Glucose</h2>
+                            </div>
+                            <form onsubmit="logHealthMetric(event, 'glucose')">
+                                <div class="form-group">
+                                    <label id="glucoseValueLabel">Glucose (mg/dL)</label>
+                                    <input type="number" id="glucoseValue" placeholder="120" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Log</button>
+                            </form>
+                            <div class="chart-container" style="margin-top: 1rem;">
+                                <canvas id="glucoseChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="weightTitle">Weight</h2>
+                            </div>
+                            <form onsubmit="logHealthMetric(event, 'weight')">
+                                <div class="form-group">
+                                    <label id="weightValueLabel">Weight (kg)</label>
+                                    <input type="number" id="weightValue" placeholder="70" step="0.1" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Log</button>
+                            </form>
+                            <div class="chart-container" style="margin-top: 1rem;">
+                                <canvas id="weightChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 id="notesTitle">Medicine Notes</h2>
+                            </div>
+                            <div style="padding: 1rem;">
+                                <p><strong>Metformin:</strong> Take after meals with water</p>
+                                <p><strong>Lisinopril:</strong> Take in the morning on empty stomach</strong></p>
+                                <p><strong>Aspirin:</strong> Take with food to avoid stomach upset</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div id="historyTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="medicineHistoryTitle">Medicine History</h2>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th id="dateCol">Date</th>
+                                    <th id="medicineHistoryCol">Medicine</th>
+                                    <th id="timeLoggedCol">Time Logged</th>
+                                    <th id="statusHistoryCol">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Today</td>
+                                    <td>Metformin 500mg</td>
+                                    <td>08:01 AM</td>
+                                    <td><span class="status-badge status-taken">Taken</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Yesterday</td>
+                                    <td>Metformin 500mg</td>
+                                    <td>08:05 AM</td>
+                                    <td><span class="status-badge status-taken">Taken</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Yesterday</td>
+                                    <td>Lisinopril 10mg</td>
+                                    <td>--</td>
+                                    <td><span class="status-badge status-missed">Missed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2 days ago</td>
+                                    <td>Aspirin 100mg</td>
+                                    <td>08:30 PM</td>
+                                    <td><span class="status-badge status-taken">Taken</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reportsTab" class="tab-content hidden">
+                    <div class="grid-2">
+                        <div class="stat-box">
+                            <h3>85%</h3>
+                            <p id="adherenceText">Adherence Rate</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>12</h3>
+                            <p id="streakText">Day Streak</p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 2rem;">
+                        <div class="card-header">
+                            <h2 id="adherenceReportTitle">Adherence Report</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="adherenceChart"></canvas>
+                        </div>
+                        <div style="margin-top: 1.5rem; padding: 1rem; background-color: var(--bg-light); border-radius: 0.5rem;">
+                            <p><strong id="takenLabel">Taken:</strong> 85%</p>
+                            <p><strong id="missedLabel">Missed:</strong> 15%</p>
+                            <p><strong id="delayLabel">Average Delay:</strong> 5 minutes</p>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="exportReport()">📥 Export Report</button>
+                    </div>
+                </div>
+
+                <!-- Rewards Tab -->
+                <div id="rewardsTab" class="tab-content hidden">
+                    <div class="grid-3">
+                        <div class="card text-center">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🔥</div>
+                            <h3 id="streakCountTitle">12 Day Streak</h3>
+                            <p id="streakDescText">Keep it up!</p>
+                        </div>
+                        <div class="card text-center">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">⭐</div>
+                            <h3 id="badgeTitle">5 Badges Earned</h3>
+                            <p id="badgeDescText">Great progress!</p>
+                        </div>
+                        <div class="card text-center">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🏆</div>
+                            <h3 id="pointsTitle">250 Points</h3>
+                            <p id="pointsDescText">Keep going!</p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 2rem;">
+                        <div class="card-header">
+                            <h2 id="badgesTitle">Badges</h2>
+                        </div>
+                        <div class="grid-3">
+                            <div class="card text-center">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🥇</div>
+                                <p id="badge1">3-Day Streak</p>
+                            </div>
+                            <div class="card text-center">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🥈</div>
+                                <p id="badge2">7-Day Streak</p>
+                            </div>
+                            <div class="card text-center">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🥉</div>
+                                <p id="badge3">30-Day Streak</p>
+                            </div>
+                            <div class="card text-center">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">💯</div>
+                                <p id="badge4">Perfect Week</p>
+                            </div>
+                            <div class="card text-center">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                                <p id="badge5">100% Adherence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settingsTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="settingsTitle">Settings</h2>
+                        </div>
+                        <div class="form-group">
+                            <label id="timezoneLabel">Timezone</label>
+                            <select id="timezone">
+                                <option value="UTC">UTC</option>
+                                <option value="EST">Eastern Time</option>
+                                <option value="CST">Central Time</option>
+                                <option value="MST">Mountain Time</option>
+                                <option value="PST">Pacific Time</option>
+                                <option value="IST">India Standard Time</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label id="notificationLabel">
+                                <input type="checkbox" checked> Enable Notifications
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label id="reminderLabel">Reminder Time Before Dose</label>
+                            <select>
+                                <option>5 minutes before</option>
+                                <option>10 minutes before</option>
+                                <option>15 minutes before</option>
+                                <option>30 minutes before</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="saveSettings()">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Dashboard -->
+    <div id="doctorDashboard" class="page">
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a class="active" onclick="switchTab('patients')">👥 Patients</a></li>
+                    <li><a onclick="switchTab('prescriptions')">💊 Prescriptions</a></li>
+                    <li><a onclick="switchTab('reports')">📊 Reports</a></li>
+                    <li><a onclick="switchTab('doctorSettings')">⚙️ Settings</a></li>
+                </ul>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Patients Tab -->
+                <div id="patientsTab" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="myPatientsTitle">My Patients</h2>
+                            <button class="btn btn-primary btn-small" onclick="openAddPatientModal()">+ Add Patient</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th id="patientNameCol">Patient Name</th>
+                                    <th id="patientIdCol">Patient ID</th>
+                                    <th id="lastVisitCol">Last Visit</th>
+                                    <th id="adherenceCol">Adherence</th>
+                                    <th id="actionDoctorCol">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rafiq Ahmed</td>
+                                    <td>P001</td>
+                                    <td>2024-10-15</td>
+                                    <td><span class="badge-primary">85%</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="viewPatientDetails('P001')">View</button>
+                                        <button class="btn btn-small btn-secondary" onclick="addPrescription('P001')">Prescribe</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Fatima Khan</td>
+                                    <td>P002</td>
+                                    <td>2024-10-10</td>
+                                    <td><span class="badge-primary">92%</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="viewPatientDetails('P002')">View</button>
+                                        <button class="btn btn-small btn-secondary" onclick="addPrescription('P002')">Prescribe</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Hassan Ali</td>
+                                    <td>P003</td>
+                                    <td>2024-10-08</td>
+                                    <td><span class="badge-primary">78%</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="viewPatientDetails('P003')">View</button>
+                                        <button class="btn btn-small btn-secondary" onclick="addPrescription('P003')">Prescribe</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Prescriptions Tab -->
+                <div id="prescriptionsTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="prescriptionsTitle">Manage Prescriptions</h2>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th id="prescPatientCol">Patient</th>
+                                    <th id="medicineCol">Medicine</th>
+                                    <th id="dosageCol">Dosage</th>
+                                    <th id="frequencyCol">Frequency</th>
+                                    <th id="durationCol">Duration</th>
+                                    <th id="prescActionCol">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rafiq Ahmed</td>
+                                    <td>Metformin</td>
+                                    <td>500 mg</td>
+                                    <td>Twice daily</td>
+                                    <td>3 months</td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="editPrescription('P001', 'Metformin')">Edit</button>
+                                        <button class="btn btn-small btn-danger" onclick="deletePrescription('P001', 'Metformin')">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Fatima Khan</td>
+                                    <td>Lisinopril</td>
+                                    <td>10 mg</td>
+                                    <td>Once daily</td>
+                                    <td>6 months</td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="editPrescription('P002', 'Lisinopril')">Edit</button>
+                                        <button class="btn btn-small btn-danger" onclick="deletePrescription('P002', 'Lisinopril')">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="doctorReportsTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="patientReportsTitle">Patient Reports</h2>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th id="reportPatientCol">Patient</th>
+                                    <th id="reportDateCol">Report Date</th>
+                                    <th id="reportAdherenceCol">Adherence</th>
+                                    <th id="reportActionCol">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rafiq Ahmed</td>
+                                    <td>2024-10-20</td>
+                                    <td>85%</td>
+                                    <td><button class="btn btn-small btn-primary" onclick="viewReport('P001')">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Fatima Khan</td>
+                                    <td>2024-10-20</td>
+                                    <td>92%</td>
+                                    <td><button class="btn btn-small btn-primary" onclick="viewReport('P002')">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="doctorSettingsTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="doctorSettingsTitle">Settings</h2>
+                        </div>
+                        <div class="form-group">
+                            <label id="clinicNameLabel">Clinic Name</label>
+                            <input type="text" value="City Medical Center" id="clinicName">
+                        </div>
+                        <div class="form-group">
+                            <label id="licenseLabel">License Number</label>
+                            <input type="text" value="LIC-12345" id="license">
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="saveDoctorSettings()">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Caregiver Dashboard -->
+    <div id="caregiverDashboard" class="page">
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a class="active" onclick="switchTab('caregiverPatients')">👥 My Patients</a></li>
+                    <li><a onclick="switchTab('caregiverAlerts')">🚨 Alerts</a></li>
+                    <li><a onclick="switchTab('caregiverSettings')">⚙️ Settings</a></li>
+                </ul>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Patients Tab -->
+                <div id="caregiverPatientsTab" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="linkedPatientsTitle">Linked Patients</h2>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th id="carePatientNameCol">Patient Name</th>
+                                    <th id="carePatientIdCol">Patient ID</th>
+                                    <th id="morningDoseCol">Morning Dose</th>
+                                    <th id="afternoonDoseCol">Afternoon Dose</th>
+                                    <th id="eveningDoseCol">Evening Dose</th>
+                                    <th id="careActionCol">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rafiq Ahmed</td>
+                                    <td>P001</td>
+                                    <td><span class="status-badge status-taken">Taken</span></td>
+                                    <td><span class="status-badge status-missed">Missed</span></td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td><button class="btn btn-small btn-primary" onclick="contactPatient('P001')">Contact</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Fatima Khan</td>
+                                    <td>P002</td>
+                                    <td><span class="status-badge status-taken">Taken</span></td>
+                                    <td><span class="status-badge status-taken">Taken</span></td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td><button class="btn btn-small btn-primary" onclick="contactPatient('P002')">Contact</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card" style="margin-top: 2rem;">
+                        <div class="card-header">
+                            <h2 id="patientContactTitle">Patient Contact Info</h2>
+                        </div>
+                        <div class="grid-2">
+                            <div style="padding: 1rem; background-color: var(--bg-light); border-radius: 0.5rem;">
+                                <p><strong>Rafiq Ahmed</strong></p>
+                                <p>📞 +880-1234-567890</p>
+                                <p>📧 rafiq@email.com</p>
+                                <p>📍 Dhaka, Bangladesh</p>
+                            </div>
+                            <div style="padding: 1rem; background-color: var(--bg-light); border-radius: 0.5rem;">
+                                <p><strong>Fatima Khan</strong></p>
+                                <p>📞 +880-9876-543210</p>
+                                <p>📧 fatima@email.com</p>
+                                <p>📍 Dhaka, Bangladesh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts Tab -->
+                <div id="caregiverAlertsTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="missedDosesTitle">Missed Doses Alerts</h2>
+                        </div>
+                        <div style="padding: 1rem;">
+                            <div style="padding: 1rem; background-color: #fee2e2; border-left: 4px solid var(--danger); border-radius: 0.5rem; margin-bottom: 1rem;">
+                                <p><strong>⚠️ Alert:</strong> Rafiq missed his 2:00 PM Lisinopril dose</p>
+                                <p style="font-size: 0.85rem; color: var(--text-light);">10 minutes ago</p>
+                                <button class="btn btn-small btn-danger" style="margin-top: 0.5rem;" onclick="contactPatient('P001')">Contact Now</button>
+                            </div>
+                            <div style="padding: 1rem; background-color: #fef3c7; border-left: 4px solid var(--warning); border-radius: 0.5rem; margin-bottom: 1rem;">
+                                <p><strong>⚠️ Alert:</strong> Fatima's Metformin stock is running low (5 tablets left)</p>
+                                <p style="font-size: 0.85rem; color: var(--text-light);">2 hours ago</p>
+                                <button class="btn btn-small btn-warning" style="margin-top: 0.5rem;" onclick="contactPatient('P002')">Remind Refill</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="caregiverSettingsTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="caregiverSettingsTitle">Settings</h2>
+                        </div>
+                        <div class="form-group">
+                            <label id="caregiverNameLabel">Caregiver Name</label>
+                            <input type="text" value="Ayesha Khan" id="caregiverName">
+                        </div>
+                        <div class="form-group">
+                            <label id="caregiverPhoneLabel">Phone Number</label>
+                            <input type="tel" value="+880-1111-222222" id="caregiverPhone">
+                        </div>
+                        <div class="form-group">
+                            <label id="caregiverRelationLabel">Relationship</label>
+                            <select>
+                                <option>Spouse</option>
+                                <option>Child</option>
+                                <option>Parent</option>
+                                <option>Sibling</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="saveCaregiverSettings()">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pharmacy Dashboard -->
+    <div id="pharmacyDashboard" class="page">
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a class="active" onclick="switchTab('stock')">📦 Stock Management</a></li>
+                    <li><a onclick="switchTab('refillRequests')">📋 Refill Requests</a></li>
+                    <li><a onclick="switchTab('pharmacySettings')">⚙️ Settings</a></li>
+                </ul>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Stock Tab -->
+                <div id="stockTab" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="medicineStockTitle">Medicine Stock</h2>
+                            <button class="btn btn-primary btn-small" onclick="openAddMedicineModal()">+ Add Medicine</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th id="stockMedicineCol">Medicine Name</th>
+                                    <th id="quantityCol">Quantity</th>
+                                    <th id="priceCol">Price</th>
+                                    <th id="expiryCol">Expiry Date</th>
+                                    <th id="stockActionCol">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Metformin 500mg</td>
+                                    <td>150 tablets</td>
+                                    <td>৳ 5.00</td>
+                                    <td>2025-12-31</td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="updateStock('Metformin')">Update</button>
+                                        <button class="btn btn-small btn-secondary" onclick="viewStockHistory('Metformin')">History</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Lisinopril 10mg</td>
+                                    <td>80 tablets</td>
+                                    <td>৳ 8.50</td>
+                                    <td>2025-11-15</td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="updateStock('Lisinopril')">Update</button>
+                                        <button class="btn btn-small btn-secondary" onclick="viewStockHistory('Lisinopril')">History</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Aspirin 100mg</td>
+                                    <td>200 tablets</td>
+                                    <td>৳ 2.50</td>
+                                    <td>2026-01-20</td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="updateStock('Aspirin')">Update</button>
+                                        <button class="btn btn-small btn-secondary" onclick="viewStockHistory('Aspirin')">History</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Refill Requests Tab -->
+                <div id="refillRequestsTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="refillRequestsTitle">Refill Requests</h2>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th id="requestPatientCol">Patient</th>
+                                    <th id="requestMedicineCol">Medicine</th>
+                                    <th id="quantityRequestCol">Quantity</th>
+                                    <th id="pickupCodeCol">Pickup Code</th>
+                                    <th id="requestStatusCol">Status</th>
+                                    <th id="requestActionCol">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>P001 (Anonymous)</td>
+                                    <td>Metformin 500mg</td>
+                                    <td>60 tablets</td>
+                                    <td><code>MED-2024-001</code></td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td><button class="btn btn-small btn-success" onclick="confirmRefill('MED-2024-001')">Confirm</button></td>
+                                </tr>
+                                <tr>
+                                    <td>P002 (Anonymous)</td>
+                                    <td>Lisinopril 10mg</td>
+                                    <td>30 tablets</td>
+                                    <td><code>MED-2024-002</code></td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                    <td><button class="btn btn-small btn-secondary" onclick="markAsPickedUp('MED-2024-002')">Picked Up</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="pharmacySettingsTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="pharmacySettingsTitle">Settings</h2>
+                        </div>
+                        <div class="form-group">
+                            <label id="pharmacyNameLabel">Pharmacy Name</label>
+                            <input type="text" value="XYZ Pharmacy" id="pharmacyName">
+                        </div>
+                        <div class="form-group">
+                            <label id="pharmacyAddressLabel">Address</label>
+                            <input type="text" value="123 Main Street, Dhaka" id="pharmacyAddress">
+                        </div>
+                        <div class="form-group">
+                            <label id="pharmacyPhoneLabel">Phone</label>
+                            <input type="tel" value="+880-2222-333333" id="pharmacyPhone">
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="savePharmacySettings()">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page">
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a class="active" onclick="switchTab('adminUsers')">👥 Users</a></li>
+                    <li><a onclick="switchTab('adminAnalytics')">📊 Analytics</a></li>
+                    <li><a onclick="switchTab('adminSettings')">⚙️ Settings</a></li>
+                </ul>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Users Tab -->
+                <div id="adminUsersTab" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="allUsersTitle">All Users</h2>
+                            <button class="btn btn-primary btn-small" onclick="openAddUserModal()">+ Add User</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th id="userNameCol">Name</th>
+                                    <th id="userEmailCol">Email</th>
+                                    <th id="userRoleCol">Role</th>
+                                    <th id="userStatusCol">Status</th>
+                                    <th id="userActionCol">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Rafiq Ahmed</td>
+                                    <td>rafiq@email.com</td>
+                                    <td><span class="badge-primary">Patient</span></td>
+                                    <td><span class="status-badge status-confirmed">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="editUser('rafiq@email.com')">Edit</button>
+                                        <button class="btn btn-small btn-danger" onclick="deleteUser('rafiq@email.com')">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Dr. Karim</td>
+                                    <td>karim@email.com</td>
+                                    <td><span class="badge-primary">Doctor</span></td>
+                                    <td><span class="status-badge status-confirmed">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="editUser('karim@email.com')">Edit</button>
+                                        <button class="btn btn-small btn-danger" onclick="deleteUser('karim@email.com')">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Ayesha Khan</td>
+                                    <td>ayesha@email.com</td>
+                                    <td><span class="badge-primary">Caregiver</span></td>
+                                    <td><span class="status-badge status-confirmed">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-primary" onclick="editUser('ayesha@email.com')">Edit</button>
+                                        <button class="btn btn-small btn-danger" onclick="deleteUser('ayesha@email.com')">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="adminAnalyticsTab" class="tab-content hidden">
+                    <div class="grid-3">
+                        <div class="stat-box">
+                            <h3>1,250</h3>
+                            <p id="totalUsersText">Total Users</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>850</h3>
+                            <p id="activeRemindersText">Active Reminders</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>340</h3>
+                            <p id="refillsText">Refills Today</p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 2rem;">
+                        <div class="card-header">
+                            <h2 id="systemAnalyticsTitle">System Analytics</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analyticsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="adminSettingsTab" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 id="adminSettingsTitle">System Settings</h2>
+                        </div>
+                        <div class="form-group">
+                            <label id="maintenanceLabel">
+                                <input type="checkbox"> Enable Maintenance Mode
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label id="defaultLanguageLabel">Default Language</label>
+                            <select>
+                                <option>Bengali</option>
+                                <option>English</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label id="backupLabel">Backup Database</label>
+                            <button class="btn btn-primary" style="width: 100%;">Create Backup</button>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="saveAdminSettings()">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div style="max-width: 900px; margin: 3rem auto; padding: 2rem;">
+            <div class="card">
+                <h1 id="aboutTitle">About MediMate</h1>
+                <p id="aboutDesc" style="margin-top: 1rem; line-height: 1.8;">
+                    MediMate is a comprehensive medicine reminder and health management system designed to help patients, doctors, caregivers, and pharmacies work together seamlessly. Our mission is to improve medication adherence and overall health outcomes through smart reminders, real-time tracking, and collaborative care.
+                </p>
+                <h2 id="missionTitle" style="margin-top: 2rem; color: var(--primary);">Our Mission</h2>
+                <p id="missionDesc">
+                    To empower patients to take control of their health by providing intelligent reminders, comprehensive health tracking, and seamless communication with their healthcare providers and caregivers.
+                </p>
+                <h2 id="featuresTitle" style="margin-top: 2rem; color: var(--primary);">Key Features</h2>
+                <ul style="margin-top: 1rem; padding-left: 2rem;">
+                    <li id="feature1">Smart medicine reminders with push notifications</li>
+                    <li id="feature2">Real-time health tracking and analytics</li>
+                    <li id="feature3">Caregiver monitoring and alerts</li>
+                    <li id="feature4">Doctor prescription management</li>
+                    <li id="feature5">Pharmacy integration for easy refills</li>
+                    <li id="feature6">Gamification with badges and streaks</li>
+                    <li id="feature7">Bilingual support (Bengali & English)</li>
+                    <li id="feature8">Dark mode for comfortable viewing</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div style="max-width: 600px; margin: 3rem auto; padding: 2rem;">
+            <div class="card">
+                <h1 id="contactTitle" class="text-center mb-2">Contact Us</h1>
+                <form onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <label id="contactNameLabel">Name</label>
+                        <input type="text" id="contactName" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label id="contactEmailLabel">Email</label>
+                        <input type="email" id="contactEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label id="contactMessageLabel">Message</label>
+                        <textarea id="contactMessage" placeholder="Your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Medicine Details -->
+    <div id="medicineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="medicineModalTitle">Medicine Details</h2>
+                <button class="close-btn" onclick="closeModal('medicineModal')">×</button>
+            </div>
+            <div id="medicineModalBody"></div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeModal('medicineModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script>
+        // ============ TRANSLATIONS ============
+        const translations = {
+            en: {
+                // Navigation
+                loginBtn: 'Login',
+                registerBtn: 'Register',
+                logoutBtn: 'Logout',
+                
+                // Landing
+                heroTitle: 'Your Smart Medicine Companion',
+                heroSubtitle: 'Never miss a dose. Stay healthy. Live better.',
+                heroLoginBtn: 'Login',
+                heroRegisterBtn: 'Register',
+                
+                // Features
+                feat1Title: 'Smart Reminders',
+                feat1Desc: 'Get timely notifications for your medicines',
+                feat2Title: 'Health Reports',
+                feat2Desc: 'Track your adherence and health metrics',
+                feat3Title: 'Doctor Integration',
+                feat3Desc: 'Share reports with your healthcare provider',
+                feat4Title: 'Caregiver Support',
+                feat4Desc: 'Keep family members informed and involved',
+                feat5Title: 'Pharmacy Link',
+                feat5Desc: 'Easy refill requests and stock tracking',
+                feat6Title: 'Gamification',
+                feat6Desc: 'Earn badges and maintain streaks',
+                
+                // Forms
+                loginTitle: 'Login to MediMate',
+                registerTitle: 'Create Account',
+                roleLabel: 'Select Role',
+                emailLabel: 'Email',
+                passwordLabel: 'Password',
+                nameLabel: 'Full Name',
+                regEmailLabel: 'Email',
+                regRoleLabel: 'Select Role',
+                regPasswordLabel: 'Password',
+                confirmPasswordLabel: 'Confirm Password',
+                noAccountText: "Don't have an account?",
+                registerLink: 'Register here',
+                haveAccountText: 'Already have an account?',
+                loginLink: 'Login here',
+                
+                // Patient Dashboard
+                todayScheduleTitle: "Today's Schedule",
+                scheduleCount: '3 medicines',
+                medicineCol: 'Medicine',
+                dosageCol: 'Dosage',
+                timeCol: 'Time',
+                statusCol: 'Status',
+                actionCol: 'Action',
+                stockTitle: 'Stock & Refill',
+                medicineStockCol: 'Medicine',
+                remainingCol: 'Remaining',
+                refillCol: 'Action',
+                upcomingTitle: 'Upcoming Reminders',
+                tomorrowText: 'Tomorrow:',
+                bpTitle: 'Blood Pressure',
+                systolicLabel: 'Systolic (mmHg)',
+                diastolicLabel: 'Diastolic (mmHg)',
+                glucoseTitle: 'Blood Glucose',
+                glucoseValueLabel: 'Glucose (mg/dL)',
+                weightTitle: 'Weight',
+                weightValueLabel: 'Weight (kg)',
+                notesTitle: 'Medicine Notes',
+                medicineHistoryTitle: 'Medicine History',
+                dateCol: 'Date',
+                medicineHistoryCol: 'Medicine',
+                timeLoggedCol: 'Time Logged',
+                statusHistoryCol: 'Status',
+                adherenceText: 'Adherence Rate',
+                streakText: 'Day Streak',
+                adherenceReportTitle: 'Adherence Report',
+                takenLabel: 'Taken:',
+                missedLabel: 'Missed:',
+                delayLabel: 'Average Delay:',
+                streakCountTitle: '12 Day Streak',
+                streakDescText: 'Keep it up!',
+                badgeTitle: '5 Badges Earned',
+                badgeDescText: 'Great progress!',
+                pointsTitle: '250 Points',
+                pointsDescText: 'Keep going!',
+                badgesTitle: 'Badges',
+                badge1: '3-Day Streak',
+                badge2: '7-Day Streak',
+                badge3: '30-Day Streak',
+                badge4: 'Perfect Week',
+                badge5: '100% Adherence',
+                settingsTitle: 'Settings',
+                timezoneLabel: 'Timezone',
+                notificationLabel: 'Enable Notifications',
+                reminderLabel: 'Reminder Time Before Dose',
+                
+                // Doctor Dashboard
+                myPatientsTitle: 'My Patients',
+                patientNameCol: 'Patient Name',
+                patientIdCol: 'Patient ID',
+                lastVisitCol: 'Last Visit',
+                adherenceCol: 'Adherence',
+                actionDoctorCol: 'Action',
+                prescriptionsTitle: 'Manage Prescriptions',
+                prescPatientCol: 'Patient',
+                frequencyCol: 'Frequency',
+                durationCol: 'Duration',
+                prescActionCol: 'Action',
+                patientReportsTitle: 'Patient Reports',
+                reportPatientCol: 'Patient',
+                reportDateCol: 'Report Date',
+                reportAdherenceCol: 'Adherence',
+                reportActionCol: 'Action',
+                doctorSettingsTitle: 'Settings',
+                clinicNameLabel: 'Clinic Name',
+                licenseLabel: 'License Number',
+                
+                // Caregiver Dashboard
+                linkedPatientsTitle: 'Linked Patients',
+                carePatientNameCol: 'Patient Name',
+                carePatientIdCol: 'Patient ID',
+                morningDoseCol: 'Morning Dose',
+                afternoonDoseCol: 'Afternoon Dose',
+                eveningDoseCol: 'Evening Dose',
+                careActionCol: 'Action',
+                patientContactTitle: 'Patient Contact Info',
+                missedDosesTitle: 'Missed Doses Alerts',
+                caregiverSettingsTitle: 'Settings',
+                caregiverNameLabel: 'Caregiver Name',
+                caregiverPhoneLabel: 'Phone Number',
+                caregiverRelationLabel: 'Relationship',
+                
+                // Pharmacy Dashboard
+                medicineStockTitle: 'Medicine Stock',
+                quantityCol: 'Quantity',
+                priceCol: 'Price',
+                expiryCol: 'Expiry Date',
+                stockActionCol: 'Action',
+                refillRequestsTitle: 'Refill Requests',
+                requestPatientCol: 'Patient',
+                requestMedicineCol: 'Medicine',
+                quantityRequestCol: 'Quantity',
+                pickupCodeCol: 'Pickup Code',
+                requestStatusCol: 'Status',
+                requestActionCol: 'Action',
+                pharmacySettingsTitle: 'Settings',
+                pharmacyNameLabel: 'Pharmacy Name',
+                pharmacyAddressLabel: 'Address',
+                pharmacyPhoneLabel: 'Phone',
+                
+                // Admin Dashboard
+                allUsersTitle: 'All Users',
+                userNameCol: 'Name',
+                userEmailCol: 'Email',
+                userRoleCol: 'Role',
+                userStatusCol: 'Status',
+                userActionCol: 'Action',
+                totalUsersText: 'Total Users',
+                activeRemindersText: 'Active Reminders',
+                refillsText: 'Refills Today',
+                systemAnalyticsTitle: 'System Analytics',
+                adminSettingsTitle: 'System Settings',
+                maintenanceLabel: 'Enable Maintenance Mode',
+                defaultLanguageLabel: 'Default Language',
+                backupLabel: 'Backup Database',
+                
+                // About & Contact
+                aboutTitle: 'About MediMate',
+                aboutDesc: 'MediMate is a comprehensive medicine reminder and health management system designed to help patients, doctors, caregivers, and pharmacies work together seamlessly. Our mission is to improve medication adherence and overall health outcomes through smart reminders, real-time tracking, and collaborative care.',
+                missionTitle: 'Our Mission',
+                missionDesc: 'To empower patients to take control of their health by providing intelligent reminders, comprehensive health tracking, and seamless communication with their healthcare providers and caregivers.',
+                featuresTitle: 'Key Features',
+                feature1: 'Smart medicine reminders with push notifications',
+                feature2: 'Real-time health tracking and analytics',
+                feature3: 'Caregiver monitoring and alerts',
+                feature4: 'Doctor prescription management',
+                feature5: 'Pharmacy integration for easy refills',
+                feature6: 'Gamification with badges and streaks',
+                feature7: 'Bilingual support (Bengali & English)',
+                feature8: 'Dark mode for comfortable viewing',
+                contactTitle: 'Contact Us',
+                contactNameLabel: 'Name',
+                contactEmailLabel: 'Email',
+                contactMessageLabel: 'Message',
+            },
+            bn: {
+                // Navigation
+                loginBtn: 'লগইন',
+                registerBtn: 'নিবন্ধন',
+                logoutBtn: 'লগআউট',
+                
+                // Landing
+                heroTitle: 'আপনার স্মার্ট ওষুধ সঙ্গী',
+                heroSubtitle: 'কখনও একটি ডোজ মিস করবেন না। সুস্থ থাকুন। আরও ভাল জীবন যাপন করুন।',
+                heroLoginBtn: 'লগইন',
+                heroRegisterBtn: 'নিবন্ধন',
+                
+                // Features
+                feat1Title: 'স্মার্ট রিমাইন্ডার',
+                feat1Desc: 'আপনার ওষুধের জন্য সময়মত বিজ্ঞপ্তি পান',
+                feat2Title: 'স্বাস্থ্য প্রতিবেদন',
+                feat2Desc: 'আপনার মেনে চলা এবং স্বাস্থ্য মেট্রিক্স ট্র্যাক করুন',
+                feat3Title: 'ডাক্তার ইন্টিগ্রেশন',
+                feat3Desc: 'আপনার স্বাস্থ্যসেবা প্রদানকারীর সাথে প্রতিবেদন শেয়ার করুন',
+                feat4Title: 'যত্নশীল সহায়তা',
+                feat4Desc: 'পরিবারের সদস্যদের অবহিত এবং জড়িত রাখুন',
+                feat5Title: 'ফার্মেসি লিঙ্ক',
+                feat5Desc: 'সহজ রিফিল অনুরোধ এবং স্টক ট্র্যাকিং',
+                feat6Title: 'গেমিফিকেশন',
+                feat6Desc: 'ব্যাজ অর্জন করুন এবং স্ট্রিক বজায় রাখুন',
+                
+                // Forms
+                loginTitle: 'মেডিমেটে লগইন করুন',
+                registerTitle: 'অ্যাকাউন্ট তৈরি করুন',
+                roleLabel: 'ভূমিকা নির্বাচন করুন',
+                emailLabel: 'ইমেল',
+                passwordLabel: 'পাসওয়ার্ড',
+                nameLabel: 'পূর্ণ নাম',
+                regEmailLabel: 'ইমেল',
+                regRoleLabel: 'ভূমিকা নির্বাচন করুন',
+                regPasswordLabel: 'পাসওয়ার্ড',
+                confirmPasswordLabel: 'পাসওয়ার্ড নিশ্চিত করুন',
+                noAccountText: 'অ্যাকাউন্ট নেই?',
+                registerLink: 'এখানে নিবন্ধন করুন',
+                haveAccountText: 'ইতিমধ্যে অ্যাকাউন্ট আছে?',
+                loginLink: 'এখানে লগইন করুন',
+                
+                // Patient Dashboard
+                todayScheduleTitle: 'আজকের সময়সূচী',
+                scheduleCount: '৩টি ওষুধ',
+                medicineCol: 'ওষুধ',
+                dosageCol: 'ডোজ',
+                timeCol: 'সময়',
+                statusCol: 'অবস্থা',
+                actionCol: 'পদক্ষেপ',
+                stockTitle: 'স্টক এবং রিফিল',
+                medicineStockCol: 'ওষুধ',
+                remainingCol: 'অবশিষ্ট',
+                refillCol: 'পদক্ষেপ',
+                upcomingTitle: 'আসন্ন রিমাইন্ডার',
+                tomorrowText: 'আগামীকাল:',
+                bpTitle: 'রক্তচাপ',
+                systolicLabel: 'সিস্টোলিক (mmHg)',
+                diastolicLabel: 'ডায়াস্টোলিক (mmHg)',
+                glucoseTitle: 'রক্ত গ্লুকোজ',
+                glucoseValueLabel: 'গ্লুকোজ (mg/dL)',
+                weightTitle: 'ওজন',
+                weightValueLabel: 'ওজন (kg)',
+                notesTitle: 'ওষুধের নোট',
+                medicineHistoryTitle: 'ওষুধের ইতিহাস',
+                dateCol: 'তারিখ',
+                medicineHistoryCol: 'ওষুধ',
+                timeLoggedCol: 'সময় লগ করা',
+                statusHistoryCol: 'অবস্থা',
+                adherenceText: 'মেনে চলার হার',
+                streakText: 'দিনের স্ট্রিক',
+                adherenceReportTitle: 'মেনে চলার প্রতিবেদন',
+                takenLabel: 'নেওয়া হয়েছে:',
+                missedLabel: 'মিস করা হয়েছে:',
+                delayLabel: 'গড় বিলম্ব:',
+                streakCountTitle: '১২ দিনের স্ট্রিক',
+                streakDescText: 'এটি চালিয়ে যান!',
+                badgeTitle: '৫টি ব্যাজ অর্জিত',
+                badgeDescText: 'দুর্দান্ত অগ্রগতি!',
+                pointsTitle: '২৫০ পয়েন্ট',
+                pointsDescText: 'চলতে থাকুন!',
+                badgesTitle: 'ব্যাজ',
+                badge1: '৩-দিনের স্ট্রিক',
+                badge2: '৭-দিনের স্ট্রিক',
+                badge3: '৩০-দিনের স্ট্রিক',
+                badge4: 'নিখুঁত সপ্তাহ',
+                badge5: '১০০% মেনে চলা',
+                settingsTitle: 'সেটিংস',
+                timezoneLabel: 'সময় অঞ্চল',
+                notificationLabel: 'বিজ্ঞপ্তি সক্ষম করুন',
+                reminderLabel: 'ডোজের আগে রিমাইন্ডার সময়',
+                
+                // Doctor Dashboard
+                myPatientsTitle: 'আমার রোগী',
+                patientNameCol: 'রোগীর নাম',
+                patientIdCol: 'রোগী আইডি',
+                lastVisitCol: 'শেষ পরিদর্শন',
+                adherenceCol: 'মেনে চলা',
+                actionDoctorCol: 'পদক্ষেপ',
+                prescriptionsTitle: 'প্রেসক্রিপশন পরিচালনা করুন',
+                prescPatientCol: 'রোগী',
+                frequencyCol: 'ফ্রিকোয়েন্সি',
+                durationCol: 'সময়কাল',
+                prescActionCol: 'পদক্ষেপ',
+                patientReportsTitle: 'রোগী প্রতিবেদন',
+                reportPatientCol: 'রোগী',
+                reportDateCol: 'প্রতিবেদন তারিখ',
+                reportAdherenceCol: 'মেনে চলা',
+                reportActionCol: 'পদক্ষেপ',
+                doctorSettingsTitle: 'সেটিংস',
+                clinicNameLabel: 'ক্লিনিকের নাম',
+                licenseLabel: 'লাইসেন্স নম্বর',
+                
+                // Caregiver Dashboard
+                linkedPatientsTitle: 'সংযুক্ত রোগী',
+                carePatientNameCol: 'রোগীর নাম',
+                carePatientIdCol: 'রোগী আইডি',
+                morningDoseCol: 'সকালের ডোজ',
+                afternoonDoseCol: 'দুপুরের ডোজ',
+                eveningDoseCol: 'সন্ধ্যার ডোজ',
+                careActionCol: 'পদক্ষেপ',
+                patientContactTitle: 'রোগী যোগাযোগ তথ্য',
+                missedDosesTitle: 'মিস করা ডোজ সতর্কতা',
+                caregiverSettingsTitle: 'সেটিংস',
+                caregiverNameLabel: 'যত্নশীলের নাম',
+                caregiverPhoneLabel: 'ফোন নম্বর',
+                caregiverRelationLabel: 'সম্পর্ক',
+                
+                // Pharmacy Dashboard
+                medicineStockTitle: 'ওষুধের স্টক',
+                quantityCol: 'পরিমাণ',
+                priceCol: 'মূল্য',
+                expiryCol: 'মেয়াদ শেষের তারিখ',
+                stockActionCol: 'পদক্ষেপ',
+                refillRequestsTitle: 'রিফিল অনুরোধ',
+                requestPatientCol: 'রোগী',
+                requestMedicineCol: 'ওষুধ',
+                quantityRequestCol: 'পরিমাণ',
+                pickupCodeCol: 'পিকআপ কোড',
+                requestStatusCol: 'অবস্থা',
+                requestActionCol: 'পদক্ষেপ',
+                pharmacySettingsTitle: 'সেটিংস',
+                pharmacyNameLabel: 'ফার্মেসির নাম',
+                pharmacyAddressLabel: 'ঠিকানা',
+                pharmacyPhoneLabel: 'ফোন',
+                
+                // Admin Dashboard
+                allUsersTitle: 'সমস্ত ব্যবহারকারী',
+                userNameCol: 'নাম',
+                userEmailCol: 'ইমেল',
+                userRoleCol: 'ভূমিকা',
+                userStatusCol: 'অবস্থা',
+                userActionCol: 'পদক্ষেপ',
+                totalUsersText: 'মোট ব্যবহারকারী',
+                activeRemindersText: 'সক্রিয় রিমাইন্ডার',
+                refillsText: 'আজ রিফিল',
+                systemAnalyticsTitle: 'সিস্টেম বিশ্লেষণ',
+                adminSettingsTitle: 'সিস্টেম সেটিংস',
+                maintenanceLabel: 'রক্ষণাবেক্ষণ মোড সক্ষম করুন',
+                defaultLanguageLabel: 'ডিফল্ট ভাষা',
+                backupLabel: 'ডাটাবেস ব্যাকআপ',
+                
+                // About & Contact
+                aboutTitle: 'মেডিমেট সম্পর্কে',
+                aboutDesc: 'মেডিমেট একটি ব্যাপক ওষুধ রিমাইন্ডার এবং স্বাস্থ্য ব্যবস্থাপনা সিস্টেম যা রোগী, ডাক্তার, যত্নশীল এবং ফার্মেসিগুলিকে নির্বিঘ্নে একসাথে কাজ করতে সাহায্য করার জন্য ডিজাইন করা হয়েছে। আমাদের লক্ষ্য হল স্মার্ট রিমাইন্ডার, রিয়েল-টাইম ট্র্যাকিং এবং সহযোগিতামূলক যত্নের মাধ্যমে ওষুধ মেনে চলা এবং সামগ্রিক স্বাস্থ্য ফলাফল উন্নত করা।',
+                missionTitle: 'আমাদের মিশন',
+                missionDesc: 'রোগীদের স্মার্ট রিমাইন্ডার, ব্যাপক স্বাস্থ্য ট্র্যাকিং এবং তাদের স্বাস্থ্যসেবা প্রদানকারী এবং যত্নশীলদের সাথে নির্বিঘ্ন যোগাযোগ প্রদান করে তাদের স্বাস্থ্যের নিয়ন্ত্রণ নিতে ক্ষমতায়ন করা।',
+                featuresTitle: 'মূল বৈশিষ্ট্য',
+                feature1: 'পুশ বিজ্ঞপ্তি সহ স্মার্ট ওষুধ রিমাইন্ডার',
+                feature2: 'রিয়েল-টাইম স্বাস্থ্য ট্র্যাকিং এবং বিশ্লেষণ',
+                feature3: 'যত্নশীল পর্যবেক্ষণ এবং সতর্কতা',
+                feature4: 'ডাক্তার প্রেসক্রিপশন ব্যবস্থাপনা',
+                feature5: 'সহজ রিফিলের জন্য ফার্মেসি ইন্টিগ্রেশন',
+                feature6: 'ব্যাজ এবং স্ট্রিক সহ গেমিফিকেশন',
+                feature7: 'বহুভাষিক সমর্থন (বাংলা এবং ইংরেজি)',
+                feature8: 'আরামদায়ক দেখার জন্য ডার্ক মোড',
+                contactTitle: 'আমাদের সাথে যোগাযোগ করুন',
+                contactNameLabel: 'নাম',
+                contactEmailLabel: 'ইমেল',
+                contactMessageLabel: 'বার্তা',
+            }
+        };
+
+        let currentLanguage = 'bn';
+        let currentUser = null;
+
+        // ============ UTILITY FUNCTIONS ============
+        function t(key) {
+            return translations[currentLanguage][key] || key;
+        }
+
+        function updateAllText() {
+            document.querySelectorAll('[id]').forEach(el => {
+                const key = el.id;
+                if (translations[currentLanguage][key]) {
+                    if (el.tagName === 'INPUT' && el.type === 'checkbox') {
+                        // Skip checkboxes
+                    } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = translations[currentLanguage][key];
+                    } else if (el.tagName === 'OPTION') {
+                        el.textContent = translations[currentLanguage][key];
+                    } else {
+                        el.textContent = translations[currentLanguage][key];
+                    }
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'bn' : 'en';
+            updateAllText();
+            showNotification(currentLanguage === 'en' ? 'Language changed to English' : 'ভাষা বাংলায় পরিবর্তিত হয়েছে', 'success');
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update nav buttons
+            if (currentUser) {
+                document.getElementById('loginBtn').classList.add('hidden');
+                document.getElementById('registerBtn').classList.add('hidden');
+                document.getElementById('logoutBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('loginBtn').classList.remove('hidden');
+                document.getElementById('registerBtn').classList.remove('hidden');
+                document.getElementById('logoutBtn').classList.add('hidden');
+            }
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            
+            // Show selected tab
+            const tabId = tabName + 'Tab';
+            const tab = document.getElementById(tabId);
+            if (tab) {
+                tab.classList.remove('hidden');
+            }
+            
+            // Update sidebar menu
+            document.querySelectorAll('.sidebar-menu a').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // ============ AUTHENTICATION ============
+        function handleLogin(event) {
+            event.preventDefault();
+            const role = document.getElementById('loginRole').value;
+            const email = document.getElementById('loginEmail').value;
+            
+            if (!role || !email) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+            
+            // Dummy login - just store the user info
+            currentUser = { role, email };
+            showNotification('Login successful!', 'success');
+            
+            // Redirect to appropriate dashboard
+            setTimeout(() => {
+                if (role === 'patient') {
+                    showPage('patientDashboard');
+                } else if (role === 'doctor') {
+                    showPage('doctorDashboard');
+                } else if (role === 'caregiver') {
+                    showPage('caregiverDashboard');
+                } else if (role === 'pharmacy') {
+                    showPage('pharmacyDashboard');
+                } else if (role === 'admin') {
+                    showPage('adminDashboard');
+                }
+            }, 500);
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const role = document.getElementById('registerRole').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+            
+            if (!name || !email || !role || !password || !confirm) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+            
+            if (password !== confirm) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+            
+            // Dummy registration
+            currentUser = { role, email, name };
+            showNotification('Registration successful! Logging in...', 'success');
+            
+            setTimeout(() => {
+                if (role === 'patient') {
+                    showPage('patientDashboard');
+                } else if (role === 'doctor') {
+                    showPage('doctorDashboard');
+                } else if (role === 'caregiver') {
+                    showPage('caregiverDashboard');
+                } else if (role === 'pharmacy') {
+                    showPage('pharmacyDashboard');
+                }
+            }, 500);
+        }
+
+        function logout() {
+            currentUser = null;
+            showNotification('Logged out successfully', 'success');
+            setTimeout(() => {
+                showPage('landing');
+            }, 500);
+        }
+
+        // ============ PATIENT FUNCTIONS ============
+        function markAsTaken(medicine) {
+            showNotification(`${medicine} marked as taken!`, 'success');
+        }
+
+        function snoozeReminder(medicine) {
+            showNotification(`${medicine} reminder snoozed for 10 minutes`, 'warning');
+        }
+
+        function requestRefill(medicine) {
+            showNotification(`Refill request sent for ${medicine}`, 'success');
+        }
+
+        function showMedicineDetails(medicine) {
+            const modal = document.getElementById('medicineModal');
+            const body = document.getElementById('medicineModalBody');
+            
+            const details = {
+                'Metformin': {
+                    dosage: '500 mg',
+                    frequency: 'Twice daily',
+                    duration: '3 months',
+                    notes: 'Take after meals with water',
+                    sideEffects: 'Nausea, diarrhea (rare)'
+                },
+                'Lisinopril': {
+                    dosage: '10 mg',
+                    frequency: 'Once daily',
+                    duration: '6 months',
+                    notes: 'Take in the morning on empty stomach',
+                    sideEffects: 'Dizziness, dry cough (rare)'
+                },
+                'Aspirin': {
+                    dosage: '100 mg',
+                    frequency: 'Once daily',
+                    duration: 'Ongoing',
+                    notes: 'Take with food to avoid stomach upset',
+                    sideEffects: 'Stomach upset (rare)'
+                }
+            };
+            
+            const detail = details[medicine] || {};
+            body.innerHTML = `
+                <p><strong>Dosage:</strong> ${detail.dosage}</p>
+                <p><strong>Frequency:</strong> ${detail.frequency}</p>
+                <p><strong>Duration:</strong> ${detail.duration}</p>
+                <p><strong>Notes:</strong> ${detail.notes}</p>
+                <p><strong>Side Effects:</strong> ${detail.sideEffects}</p>
+            `;
+            
+            openModal('medicineModal');
+        }
+
+        function logHealthMetric(event, type) {
+            event.preventDefault();
+            
+            if (type === 'bp') {
+                const systolic = document.getElementById('bpSystolic').value;
+                const diastolic = document.getElementById('bpDiastolic').value;
+                showNotification(`Blood Pressure logged: ${systolic}/${diastolic} mmHg`, 'success');
+                document.getElementById('bpSystolic').value = '';
+                document.getElementById('bpDiastolic').value = '';
+            } else if (type === 'glucose') {
+                const value = document.getElementById('glucoseValue').value;
+                showNotification(`Glucose logged: ${value} mg/dL`, 'success');
+                document.getElementById('glucoseValue').value = '';
+            } else if (type === 'weight') {
+                const value = document.getElementById('weightValue').value;
+                showNotification(`Weight logged: ${value} kg`, 'success');
+                document.getElementById('weightValue').value = '';
+            }
+        }
+
+        function exportReport() {
+            showNotification('Report exported as PDF', 'success');
+        }
+
+        function saveSettings() {
+            showNotification('Settings saved successfully', 'success');
+        }
+
+        // ============ DOCTOR FUNCTIONS ============
+        function viewPatientDetails(patientId) {
+            showNotification(`Viewing details for patient ${patientId}`, 'success');
+        }
+
+        function addPrescription(patientId) {
+            showNotification(`Adding prescription for patient ${patientId}`, 'success');
+        }
+
+        function editPrescription(patientId, medicine) {
+            showNotification(`Editing ${medicine} prescription for patient ${patientId}`, 'success');
+        }
+
+        function deletePrescription(patientId, medicine) {
+            showNotification(`${medicine} prescription deleted`, 'success');
+        }
+
+        function viewReport(patientId) {
+            showNotification(`Viewing report for patient ${patientId}`, 'success');
+        }
+
+        function openAddPatientModal() {
+            showNotification('Add patient form opened', 'success');
+        }
+
+        function saveDoctorSettings() {
+            showNotification('Doctor settings saved', 'success');
+        }
+
+        // ============ CAREGIVER FUNCTIONS ============
+        function contactPatient(patientId) {
+            showNotification(`Contacting patient ${patientId}...`, 'success');
+        }
+
+        function saveCaregiverSettings() {
+            showNotification('Caregiver settings saved', 'success');
+        }
+
+        // ============ PHARMACY FUNCTIONS ============
+        function updateStock(medicine) {
+            showNotification(`Updating stock for ${medicine}`, 'success');
+        }
+
+        function viewStockHistory(medicine) {
+            showNotification(`Viewing stock history for ${medicine}`, 'success');
+        }
+
+        function confirmRefill(pickupCode) {
+            showNotification(`Refill ${pickupCode} confirmed`, 'success');
+        }
+
+        function markAsPickedUp(pickupCode) {
+            showNotification(`Refill ${pickupCode} marked as picked up`, 'success');
+        }
+
+        function openAddMedicineModal() {
+            showNotification('Add medicine form opened', 'success');
+        }
+
+        function savePharmacySettings() {
+            showNotification('Pharmacy settings saved', 'success');
+        }
+
+        // ============ ADMIN FUNCTIONS ============
+        function editUser(email) {
+            showNotification(`Editing user ${email}`, 'success');
+        }
+
+        function deleteUser(email) {
+            showNotification(`User ${email} deleted`, 'success');
+        }
+
+        function openAddUserModal() {
+            showNotification('Add user form opened', 'success');
+        }
+
+        function saveAdminSettings() {
+            showNotification('Admin settings saved', 'success');
+        }
+
+        // ============ CONTACT FORM ============
+        function handleContact(event) {
+            event.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            showNotification('Message sent successfully! We will contact you soon.', 'success');
+            
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+
+        // ============ INITIALIZATION ============
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load dark mode preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+            }
+            
+            // Update all text on load
+            updateAllText();
+            
+            // Draw charts
+            drawCharts();
+        });
+
+        // ============ CHARTS ============
+        function drawCharts() {
+            // Adherence Chart
+            const adherenceCanvas = document.getElementById('adherenceChart');
+            if (adherenceCanvas) {
+                const ctx = adherenceCanvas.getContext('2d');
+                drawPieChart(ctx, [85, 15], ['#10b981', '#ef4444'], ['Taken', 'Missed']);
+            }
+            
+            // Analytics Chart
+            const analyticsCanvas = document.getElementById('analyticsChart');
+            if (analyticsCanvas) {
+                const ctx = analyticsCanvas.getContext('2d');
+                drawLineChart(ctx, [100, 150, 200, 250, 300, 350, 400], 'Active Users');
+            }
+        }
+
+        function drawPieChart(ctx, data, colors, labels) {
+            const total = data.reduce((a, b) => a + b, 0);
+            let currentAngle = 0;
+            
+            data.forEach((value, index) => {
+                const sliceAngle = (value / total) * 2 * Math.PI;
+                
+                ctx.fillStyle = colors[index];
+                ctx.beginPath();
+                ctx.moveTo(100, 100);
+                ctx.arc(100, 100, 80, currentAngle, currentAngle + sliceAngle);
+                ctx.closePath();
+                ctx.fill();
+                
+                currentAngle += sliceAngle;
+            });
+            
+            // Draw legend
+            data.forEach((value, index) => {
+                ctx.fillStyle = colors[index];
+                ctx.fillRect(10, 200 + index * 20, 15, 15);
+                ctx.fillStyle = '#000';
+                ctx.font = '12px Poppins';
+                ctx.fillText(`${labels[index]}: ${value}%`, 30, 212 + index * 20);
+            });
+        }
+
+        function drawLineChart(ctx, data, label) {
+            const width = ctx.canvas.width;
+            const height = ctx.canvas.height;
+            const padding = 40;
+            const graphWidth = width - 2 * padding;
+            const graphHeight = height - 2 * padding;
+            
+            // Draw axes
+            ctx.strokeStyle = '#ccc';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.lineTo(width - padding, height - padding);
+            ctx.stroke();
+            
+            // Draw line
+            const maxValue = Math.max(...data);
+            ctx.strokeStyle = '#0ea5e9';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            data.forEach((value, index) => {
+                const x = padding + (index / (data.length - 1)) * graphWidth;
+                const y = height - padding - (value / maxValue) * graphHeight;
+                
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+            
+            ctx.stroke();
+            
+            // Draw points
+            ctx.fillStyle = '#0ea5e9';
+            data.forEach((value, index) => {
+                const x = padding + (index / (data.length - 1)) * graphWidth;
+                const y = height - padding - (value / maxValue) * graphHeight;
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
